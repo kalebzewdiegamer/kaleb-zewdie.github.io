@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaleb Zewdie | Economics & Computer Science</title>
+<meta name="description" content="Kaleb Zewdie: Grinnell College economics and computer science student building at the intersection of markets and software. Seeking fintech and finance internships.">
+<meta property="og:title" content="Kaleb Zewdie | Economics & Computer Science">
+<meta property="og:description" content="Markets, code, and a soccer ball. Grinnell College '30.">
+<meta name="theme-color" content="#07090f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f; --bg2:#0c1019; --card:#0f1522; --line:#1b2437;
+  --text:#e8ecf5; --muted:#8a96ad; --accent:#3ddc97; --accent2:#5b8cff; --warn:#ff6b6b;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,100% - 40px);margin:0 auto}
+section{padding:96px 0}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.lead{color:var(--muted);max-width:680px;margin-bottom:40px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,15,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--mono);font-weight:500;font-size:.95rem}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:.88rem;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.92rem;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--accent);color:#04120b;border-color:var(--accent)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
+.btn.ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:100px;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0,var(--bg) 75%);pointer-events:none}
+.hero-inner{position:relative;z-index:2}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(15,21,34,.7);margin-bottom:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:22px;font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--muted);max-width:640px}
+.sub b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.ticker{display:flex;gap:34px;flex-wrap:wrap;margin-top:56px;font-family:var(--mono)}
+.ticker div small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.ticker div strong{font-size:1.5rem;font-weight:500}
+.ticker .up{color:var(--accent)}
+
+/* cards */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{border-color:#2b3a5a;transform:translateY(-4px)}
+.card h3{font-size:1.15rem;margin-bottom:4px}
+.card p{color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;color:var(--accent2);border:1px solid rgba(91,140,255,.3);background:rgba(91,140,255,.08);padding:3px 10px;border-radius:999px;margin:12px 6px 0 0}
+
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{color:#c3cbdc;margin-bottom:16px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;font-family:var(--mono);font-size:.84rem}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.facts div:last-child{border:0}
+.facts span:first-child{color:var(--muted)}
+.facts span:last-child{text-align:right}
+
+/* timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.item{position:relative;margin-bottom:34px}
+.item::before{content:"";position:absolute;left:-28px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.item .when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.item h3{font-size:1.2rem;margin:2px 0}
+.item h3 span{color:var(--accent)}
+.item p{color:var(--muted);max-width:720px}
+
+/* lab */
+.lab{display:grid;grid-template-columns:300px 1fr;gap:20px}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.controls label{display:block;font-family:var(--mono);font-size:.74rem;color:var(--muted);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.08em}
+.controls label output{float:right;color:var(--accent)}
+.controls input[type=range]{width:100%;accent-color:var(--accent)}
+.controls .btn{width:100%;justify-content:center;margin-top:22px;cursor:pointer;font-family:var(--sans)}
+#mcCanvas{width:100%;height:340px;display:block;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono)}
+.stats small{display:block;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stats strong{font-size:1.05rem;font-weight:500}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skills h4{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.chips span{display:inline-block;margin:0 6px 8px 0;padding:6px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-size:.85rem}
+
+/* contact */
+#contact{text-align:center}
+#contact h2{font-size:clamp(2rem,5vw,3.4rem)}
+#contact .lead{margin:0 auto 30px}
+#contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-family:var(--mono);font-size:.78rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#hero">kaleb<span>.</span>zewdie</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#lab">Lab</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn ghost" href="Kaleb-Zewdie-Resume.pdf" style="padding:8px 16px">Resume</a>
+  </div>
+</nav>
+
+<header id="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <div class="status"><span class="dot"></span> Open to Summer 2027 internships · Finance &amp; FinTech</div>
+    <h1>Kaleb <em>Zewdie</em></h1>
+    <p class="sub">Economics and Computer Science at <b>Grinnell College</b>. I build software that makes sense of markets, and I study the economics behind why markets work at all.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my work →</a>
+      <a class="btn ghost" href="#lab">Try the Monte Carlo lab</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="ticker">
+      <div><small>Class of</small><strong>2030</strong></div>
+      <div><small>HS GPA</small><strong class="up">4.24</strong></div>
+      <div><small>TikTok built to</small><strong class="up">90k+</strong></div>
+      <div><small>Languages</small><strong>Java · Python</strong></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 / About</div>
+    <h2>Quantitative thinker. Builder. Competitor.</h2>
+    <div class="about reveal">
+      <div>
+        <p>I'm a first-year student at Grinnell College pursuing a B.A. in Economics and Computer Science. I'm drawn to the place where the two meet: pricing, incentives, risk, and the code that lets you test ideas against data instead of arguing about them.</p>
+        <p>Before college I grew a TikTok channel past 90,000 followers and later sold it. That was my first real lesson in audience, growth, and what an asset is worth. At Grinnell I'm also an NCAA Division III soccer player, which means early mornings, accountability, and learning to perform on a team under pressure.</p>
+        <p>Right now I'm looking for internships in finance and fintech, especially in Las Vegas, where I grew up.</p>
+      </div>
+      <div class="facts">
+        <div><span>School</span><span>Grinnell College</span></div>
+        <div><span>Degree</span><span>B.A. Econ + CS</span></div>
+        <div><span>Graduating</span><span>May 2030</span></div>
+        <div><span>Athletics</span><span>NCAA D-III Soccer</span></div>
+        <div><span>From</span><span>Las Vegas, NV</span></div>
+        <div><span>Looking for</span><span>Finance / FinTech</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow">02 / Experience</div>
+    <h2>Where I've worked</h2>
+    <p class="lead">Public-sector operations, customer-facing service, and entrepreneurship. Different settings, same habit: show up, be accurate, and own the result.</p>
+    <div class="timeline reveal">
+      <div class="item">
+        <div class="when">2026 · Las Vegas, NV</div>
+        <h3>Clark County Election Department</h3>
+        <p>Worked with the Clark County Election Department during the 2026 cycle, in an environment where accuracy, process, and public trust matter at scale.</p>
+      </div>
+      <div class="item">
+        <div class="when">2025 · Las Vegas, NV</div>
+        <h3>Team Member <span>@ McDonald's</span></h3>
+        <p>Fast-paced, high-volume service. Learned speed, consistency, and teamwork during rushes where every order counts.</p>
+      </div>
+      <div class="item">
+        <div class="when">Earlier · Founder</div>
+        <h3>TikTok Channel <span>(grown &amp; sold)</span></h3>
+        <p>Built a TikTok channel to 90,000+ followers from scratch, then sold it. Hands-on experience with audience growth, content strategy, and valuing and selling a digital asset.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 / Projects</div>
+    <h2>Things I've built</h2>
+    <p class="lead">More coming. The next ones are aimed squarely at markets and data.</p>
+    <div class="grid g2 reveal">
+      <a class="card" href="https://github.com/YOUR-USERNAME/soccer-draft" target="_blank" rel="noopener">
+        <div class="eyebrow" style="margin-bottom:8px">Java</div>
+        <h3>Soccer Draft Game</h3>
+        <p>A Java game built around drafting a soccer roster, combining object-oriented design with the sport I play. Click through for the code.</p>
+        <span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Game logic</span>
+      </a>
+      <a class="card" href="#lab">
+        <div class="eyebrow" style="margin-bottom:8px">JavaScript · Live on this page</div>
+        <h3>Monte Carlo Portfolio Lab</h3>
+        <p>An interactive simulator that models thousands of possible futures for an investment using geometric Brownian motion. Scroll down and play with it.</p>
+        <span class="tag">Simulation</span><span class="tag">Probability</span><span class="tag">Finance</span>
+      </a>
+      <a class="card" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">
+        <div class="eyebrow" style="margin-bottom:8px">Python · In progress</div>
+        <h3>Market Data Analysis</h3>
+        <p>Using Python to pull, clean, and analyze market data, then backtest simple strategies. Repo coming soon.</p>
+        <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Backtesting</span>
+      </a>
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:8px">Economics · Writing</div>
+        <h3>Adam Smith and The Wealth of Nations</h3>
+        <p>Analytical papers for my Grinnell coursework on Smith's ideas about the division of labor, markets, and the "invisible hand," and how they connect to modern economies.</p>
+        <span class="tag">Economic theory</span><span class="tag">Research</span><span class="tag">Writing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow">04 / Lab</div>
+    <h2>Monte Carlo portfolio simulator</h2>
+    <p class="lead">Each line is one possible future for an investment, simulated with geometric Brownian motion. Change the assumptions and watch the range of outcomes fan out.</p>
+    <div class="lab reveal">
+      <div class="card controls">
+        <label>Starting amount <output id="oStart">$10,000</output></label>
+        <input id="iStart" type="range" min="1000" max="100000" step="1000" value="10000">
+        <label>Expected return / yr <output id="oMu">8%</output></label>
+        <input id="iMu" type="range" min="-5" max="20" step="0.5" value="8">
+        <label>Volatility / yr <output id="oSig">18%</output></label>
+        <input id="iSig" type="range" min="2" max="60" step="1" value="18">
+        <label>Years <output id="oYrs">10</output></label>
+        <input id="iYrs" type="range" min="1" max="40" step="1" value="10">
+        <button class="btn primary" id="rerun">Re-run simulation</button>
+      </div>
+      <div class="card">
+        <canvas id="mcCanvas"></canvas>
+        <div class="stats">
+          <div><small>5th pct</small><strong id="sP5">-</strong></div>
+          <div><small>Median</small><strong id="sP50">-</strong></div>
+          <div><small>95th pct</small><strong id="sP95">-</strong></div>
+          <div><small>Chance of loss</small><strong id="sLoss">-</strong></div>
+        </div>
+        <p class="note">Educational model with 400 simulated paths. Not investment advice; real markets have fat tails and regime changes that this simple model ignores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">05 / Skills</div>
+    <h2>Toolkit</h2>
+    <div class="skills reveal" style="margin-top:30px">
+      <div class="card"><h4>Programming</h4><div class="chips"><span>Java</span><span>Python</span><span>HTML / CSS</span><span>JavaScript</span><span>Git &amp; GitHub</span></div></div>
+      <div class="card"><h4>Economics &amp; Finance</h4><div class="chips"><span>Microeconomics</span><span>Macroeconomics</span><span>Economic theory</span><span>Market analysis</span><span>Risk &amp; probability</span></div></div>
+      <div class="card"><h4>Working style</h4><div class="chips"><span>Teamwork</span><span>Accountability</span><span>Communication</span><span>Time management</span><span>Written analysis</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow">06 / Contact</div>
+    <h2>Let's talk.</h2>
+    <p class="lead">I'm looking for finance and fintech internships. If you're hiring, or just want to talk markets or soccer, reach out.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:YOUR-EMAIL@grinnell.edu">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="Kaleb-Zewdie-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr">2026</span> Kaleb Zewdie · Built by hand with HTML, CSS and JavaScript</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* scroll reveal */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* gaussian random */
+  function randn(){ var u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+
+  /* ---------- hero: drifting price lines ---------- */
+  var hc = document.getElementById('heroCanvas'), hx = hc.getContext('2d'), W, H, lines = [];
+  function sizeHero(){
+    var r = window.devicePixelRatio||1;
+    W = hc.clientWidth; H = hc.clientHeight;
+    hc.width = W*r; hc.height = H*r; hx.setTransform(r,0,0,r,0,0);
+    lines = [];
+    var n = 7;
+    for(var i=0;i<n;i++){
+      var pts=[], y=H*(0.3+0.5*Math.random()), N=Math.ceil(W/6)+60;
+      for(var k=0;k<N;k++){ y += randn()*3.2 - 0.05; y=Math.max(30,Math.min(H-30,y)); pts.push(y); }
+      lines.push({pts:pts, c:i===0?'#3ddc97':(i%2?'#5b8cff':'#2a3652'), w:i===0?2.2:1.1, a:i===0?1:.55});
+    }
+  }
+  var off = 0;
+  function drawHero(){
+    hx.clearRect(0,0,W,H);
+    hx.strokeStyle='rgba(27,36,55,.6)'; hx.lineWidth=1;
+    for(var g=1;g<6;g++){ hx.beginPath(); hx.moveTo(0,H*g/6); hx.lineTo(W,H*g/6); hx.stroke(); }
+    lines.forEach(function(L){
+      hx.globalAlpha=L.a; hx.strokeStyle=L.c; hx.lineWidth=L.w; hx.beginPath();
+      for(var k=0;k<L.pts.length;k++){
+        var x = k*6 - off;
+        if(k===0) hx.moveTo(x,L.pts[k]); else hx.lineTo(x,L.pts[k]);
+      }
+      hx.stroke();
+    });
+    hx.globalAlpha=1;
+    if(!reduce){
+      off += 0.6;
+      if(off>=6){
+        off-=6;
+        lines.forEach(function(L){
+          var last=L.pts[L.pts.length-1], ny=last+randn()*3.2-0.05;
+          L.pts.push(Math.max(30,Math.min(H-30,ny))); L.pts.shift();
+        });
+      }
+      requestAnimationFrame(drawHero);
+    }
+  }
+  sizeHero(); drawHero();
+  window.addEventListener('resize', function(){ sizeHero(); if(reduce) drawHero(); });
+
+  /* ---------- Monte Carlo lab ---------- */
+  var mc = document.getElementById('mcCanvas'), mx = mc.getContext('2d');
+  var $ = function(id){ return document.getElementById(id); };
+  function money(v){
+    if(v>=1e6) return '$'+(v/1e6).toFixed(2)+'M';
+    if(v>=1e3) return '$'+(v/1e3).toFixed(1)+'k';
+    return '$'+Math.round(v);
+  }
+  function simulate(){
+    var S0=+$('iStart').value, mu=+$('iMu').value/100, sg=+$('iSig').value/100, yrs=+$('iYrs').value;
+    $('oStart').textContent='$'+S0.toLocaleString(); $('oMu').textContent=$('iMu').value+'%';
+    $('oSig').textContent=$('iSig').value+'%'; $('oYrs').textContent=yrs;
+    var paths=400, steps=yrs*12, dt=1/12, drift=(mu-0.5*sg*sg)*dt, vol=sg*Math.sqrt(dt);
+    var P=[], finals=[], maxV=S0, minV=S0;
+    for(var p=0;p<paths;p++){
+      var s=S0, arr=[s];
+      for(var t=0;t<steps;t++){ s*=Math.exp(drift+vol*randn()); arr.push(s); }
+      P.push(arr); finals.push(s);
+      if(s>maxV)maxV=s; if(s<minV)minV=s;
+    }
+    finals.sort(function(a,b){return a-b;});
+    var q=function(x){return finals[Math.min(paths-1,Math.floor(x*paths))];};
+    $('sP5').textContent=money(q(.05)); $('sP50').textContent=money(q(.5)); $('sP95').textContent=money(q(.95));
+    var loss=finals.filter(function(v){return v<S0;}).length/paths;
+    $('sLoss').textContent=Math.round(loss*100)+'%';
+
+    /* draw (clip y-range at 98th pct so one outlier doesn't flatten everything) */
+    var r=window.devicePixelRatio||1, w=mc.clientWidth, h=mc.clientHeight;
+    mc.width=w*r; mc.height=h*r; mx.setTransform(r,0,0,r,0,0);
+    var top=Math.max(S0*1.2,q(.98)), bot=Math.min(S0*0.8,q(.02)), pad={l:54,r:12,t:12,b:26};
+    var X=function(i){return pad.l+(w-pad.l-pad.r)*i/steps;};
+    var Y=function(v){var c=Math.max(bot,Math.min(top,v)); return pad.t+(h-pad.t-pad.b)*(1-(c-bot)/(top-bot));};
+    mx.clearRect(0,0,w,h);
+    mx.font='11px JetBrains Mono, monospace'; mx.fillStyle='#8a96ad'; mx.strokeStyle='#1b2437'; mx.lineWidth=1;
+    for(var g=0;g<=4;g++){
+      var v=bot+(top-bot)*g/4, y=Y(v);
+      mx.beginPath(); mx.moveTo(pad.l,y); mx.lineTo(w-pad.r,y); mx.stroke();
+      mx.fillText(money(v),6,y+4);
+    }
+    mx.fillText('Year 0',pad.l,h-8); mx.fillText('Year '+yrs,w-pad.r-48,h-8);
+    mx.lineWidth=1;
+    P.forEach(function(arr,idx){
+      var end=arr[arr.length-1];
+      mx.strokeStyle = end>=S0 ? 'rgba(61,220,151,.09)' : 'rgba(255,107,107,.09)';
+      mx.beginPath();
+      for(var t=0;t<=steps;t++){ if(t===0) mx.moveTo(X(t),Y(arr[t])); else mx.lineTo(X(t),Y(arr[t])); }
+      mx.stroke();
+    });
+    /* median path by month */
+    mx.strokeStyle='#e8ecf5'; mx.lineWidth=2; mx.beginPath();
+    for(var t=0;t<=steps;t++){
+      var col=P.map(function(a){return a[t];}).sort(function(a,b){return a-b;});
+      var m=col[Math.floor(paths/2)];
+      if(t===0) mx.moveTo(X(t),Y(m)); else mx.lineTo(X(t),Y(m));
+    }
+    mx.stroke();
+    /* starting line */
+    mx.setLineDash([5,5]); mx.strokeStyle='#5b8cff'; mx.lineWidth=1; mx.beginPath();
+    mx.moveTo(pad.l,Y(S0)); mx.lineTo(w-pad.r,Y(S0)); mx.stroke(); mx.setLineDash([]);
+  }
+  ['iStart','iMu','iSig','iYrs'].forEach(function(id){ $(id).addEventListener('input', simulate); });
+  $('rerun').addEventListener('click', simulate);
+  window.addEventListener('resize', simulate);
+  simulate();
+})();
+</script>
+</body>
+</html>
